@@ -1,14 +1,20 @@
 import { useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform, useMotionValue, useReducedMotion } from 'framer-motion';
+import { motion, useTransform, useMotionValue, useReducedMotion, cubicBezier } from 'framer-motion';
+import useDeckProgress from '../hooks/useDeckProgress';
 
 /* Breathing room kept between a section's content and the viewport edges */
 const GUTTER = 32;
 /* Below this, shrinking hurts legibility more than clipping hurts layout */
 const MIN_FIT = 0.72;
+/* Sections coast to a stop on arrival and pull away gently. A linear ramp halts
+   dead at the edge of the reading range, which feels like a stutter. */
+const SETTLE = cubicBezier(0.33, 1, 0.68, 1);
+const HOLD = (t) => t;
+const DEPART = cubicBezier(0.32, 0, 0.67, 0);
 
 const ZSection = ({ children, index, total }) => {
     const shouldReduceMotion = useReducedMotion();
-    const { scrollYProgress } = useScroll();
+    const progress = useDeckProgress();
     const contentRef = useRef(null);
 
     /* Sections are laid out at their natural height, but the deck gives each one a
@@ -45,7 +51,7 @@ const ZSection = ({ children, index, total }) => {
     const isLast = index === total - 1;
 
     const opacityTransform = useTransform(
-        scrollYProgress,
+        progress,
         [start - 0.05, start, index === 0 ? end * 0.5 : end - 0.05, end],
         isLast ? [0, 1, 1, 1] : [0, 1, 1, 0],
     );
@@ -55,9 +61,10 @@ const ZSection = ({ children, index, total }) => {
        over the last 30% - which is exactly when the opacity fade runs. Ramping
        1 -> 1.15 across the full range meant content was oversized while being read. */
     const scaleTransform = useTransform(
-        scrollYProgress,
+        progress,
         [start - 0.1, start, index === 0 ? start : end - sectionHeight * 0.3, end],
         isLast ? [0.5, 1, 1, 1] : [0.5, 1, 1, index === 0 ? 1.25 : 1.15],
+        { ease: [SETTLE, HOLD, DEPART] },
     );
 
     /* Fold the fit clamp into the Z-depth scale so both stay on one transform */
@@ -66,15 +73,15 @@ const ZSection = ({ children, index, total }) => {
         ([depth, fitted]) => (shouldReduceMotion ? 1 : depth) * fitted,
     );
 
-    const zIndex = useTransform(scrollYProgress, (v) =>
+    const zIndex = useTransform(progress, (v) =>
         v >= start && v <= end ? 10 : 0
     );
 
-    const pointerEvents = useTransform(scrollYProgress, (v) =>
+    const pointerEvents = useTransform(progress, (v) =>
         v >= start && (isLast || v < end) ? 'auto' : 'none'
     );
 
-    const display = useTransform(scrollYProgress, (v) =>
+    const display = useTransform(progress, (v) =>
         v >= start - 0.15 && v <= exit ? 'flex' : 'none'
     );
 

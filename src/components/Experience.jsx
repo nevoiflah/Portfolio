@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { Shield, GraduationCap, Briefcase, Rocket, Smartphone, Lock, Sparkles } from 'lucide-react';
+import { motion, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
+import { Shield, GraduationCap, Briefcase, Rocket, Smartphone, Hexagon, Lock, Sparkles } from 'lucide-react';
+import useDeckProgress from '../hooks/useDeckProgress';
 
 const milestones = [
     { icon: Shield, period: '2018 - 2021', title: 'Commander in Combat', desc: 'Led a combat unit of 12 in the IDF. Learned to own outcomes under pressure.', proof: 'Leadership · Responsibility' },
@@ -8,6 +9,7 @@ const milestones = [
     { icon: Briefcase, period: 'Dec 2025 - Jan 2026', title: 'Buddiz · Contract', desc: 'Serverless AWS e-commerce for a private client, with live PayPal payments.', proof: 'React · AWS Lambda' },
     { icon: Rocket, period: 'Jan - Jun 2026', title: 'NIVORA · Founder', desc: 'Built a smart ring wellness app solo, from empty repo to App Store release.', proof: 'React Native · Swift · Kotlin' },
     { icon: Smartphone, period: 'Apr - Aug 2026', title: 'RINGA · Contract', desc: 'Hyper-local social app built for a client, shipped to App Store and Google Play.', proof: 'React Native · WebSockets' },
+    { icon: Hexagon, period: 'Jul 2026 - Present', title: 'HIVE · Contract', desc: 'Restaurant operations platform built end to end for a private client.', proof: 'Next.js · PostgreSQL · Claude API' },
     { icon: Lock, period: 'Independent', title: 'COUNT', desc: 'A privacy-first journaling app and marketing site with on-device analytics.', proof: 'React Native · Next.js · Firebase' },
     { icon: Sparkles, period: 'Today', title: 'Ready for what’s next', desc: 'Looking to join a product-focused engineering team where I can contribute and keep growing.', proof: 'Open to engineering roles', highlight: true },
 ];
@@ -22,9 +24,9 @@ const JourneyCard = ({ item, index, progress }) => {
     const opacity = useTransform(resolvedProgress, focusRange, [0.34, 0.64, 1, 0.64, 0.34], { clamp: true });
     const y = useTransform(resolvedProgress, focusRange, [16, 8, 0, 8, 16], { clamp: true });
     const card = (
-        <article className={`journey-card relative flex h-[245px] w-[280px] shrink-0 snap-center flex-col overflow-hidden p-6 md:h-[270px] md:w-[330px] ${item.highlight ? 'border-l-secondary/70' : 'border-l-primary/45'}`}>
+        <article className={`journey-card relative flex h-[280px] w-[280px] shrink-0 snap-center flex-col overflow-hidden p-6 md:h-[270px] md:w-[330px] ${item.highlight ? 'border-l-secondary/70' : 'border-l-primary/45'}`}>
             <span className="absolute -right-1 -top-5 text-[88px] font-black leading-none tracking-tighter text-white/[0.035]" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <div className={`mb-7 flex h-10 w-10 items-center justify-center rounded-full border ${item.highlight ? 'border-secondary/50 text-secondary' : 'border-primary/40 text-primary'}`}><Icon size={17} aria-hidden="true" /></div>
+            <div className={`mb-7 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${item.highlight ? 'border-secondary/50 text-secondary' : 'border-primary/40 text-primary'}`}><Icon size={17} aria-hidden="true" /></div>
             <span className={`text-[10px] font-semibold uppercase tracking-[0.2em] ${item.highlight ? 'text-secondary' : 'text-primary'}`}>{String(index + 1).padStart(2, '0')} · {item.period}</span>
             <h3 className="mt-2 text-xl font-bold text-text">{item.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">{item.desc}</p>
@@ -49,10 +51,10 @@ const Experience = ({ sectionIndex, sectionTotal }) => {
     const stageRef = useRef(null);
     const trackRef = useRef(null);
     const [shift, setShift] = useState(0);
-    const { scrollYProgress } = useScroll();
+    const deckProgress = useDeckProgress();
     const start = isPinned ? sectionIndex / sectionTotal : 0;
     const end = isPinned ? (sectionIndex + 1) / sectionTotal : 1;
-    const local = useTransform(scrollYProgress, [start, end], [0, 1], { clamp: true });
+    const local = useTransform(deckProgress, [start, end], [0, 1], { clamp: true });
     const x = useTransform(local, [0.08, 0.68], [0, -shift]);
     const journeyProgress = useTransform(local, [0.08, 0.68], [0, 1], { clamp: true });
     const lineScaleX = useTransform(local, [0.05, 0.66], [0.03, 1]);

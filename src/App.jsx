@@ -12,6 +12,7 @@ import ZSection from './components/ZSection';
 import NavDots from './components/NavDots';
 import NavDotsDesktop from './components/NavDotsDesktop';
 import useIsMobile from './hooks/useIsMobile';
+import { DECK_END, DECK_HEIGHT } from './hooks/useDeckProgress';
 
 const GeometricNetwork = lazy(() => import('./components/3d/GeometricNetwork'));
 
@@ -62,7 +63,7 @@ function App() {
         const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
         // Center on each section's fully-visible scroll window rather than its edge
         lenis.scrollTo(
-          index === 0 ? 0 : index === count - 1 ? totalHeight : totalHeight * ((index + 0.5) / count),
+          index === 0 ? 0 : index === count - 1 ? totalHeight : totalHeight * ((index + 0.5) / count / DECK_END),
           { duration: 1.5 },
         );
       }
@@ -126,7 +127,7 @@ function App() {
             animate="visible"
             exit="exit"
           >
-            <div style={{ height: '600vh' }}>
+            <div style={{ height: DECK_HEIGHT }}>
               <ZSection index={0} total={6}><Hero /></ZSection>
               <ZSection index={1} total={6}><About /></ZSection>
               <ZSection index={2} total={6}><Experience sectionIndex={2} sectionTotal={6} /></ZSection>

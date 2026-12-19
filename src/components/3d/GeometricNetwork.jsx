@@ -2,6 +2,23 @@ import { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
+/* Where the hero copy sits, as view-space slopes (offset / depth) from the opening
+   camera pose. Nodes inside it stay hidden until the visitor scrolls away. */
+const HERO_TEXT = {
+    desktop: { x: [-0.56, -0.08], y: [-0.27, 0.27] },
+    mobile:  { x: [-0.25, 0.25],  y: [-0.36, 0.14] },
+};
+const NODE_RADIUS = 0.06;
+const REVEAL_SCROLL = 0.08; // scroll progress at which hidden nodes are fully back
+
+const coversText = ({ x, y, z }, zone) => {
+    const depth = -z;
+    if (depth <= 0) return false;
+    const margin = (NODE_RADIUS * 1.2) / depth;
+    return x / depth > zone.x[0] - margin && x / depth < zone.x[1] + margin
+        && y / depth > zone.y[0] - margin && y / depth < zone.y[1] + margin;
+};
+
 const GeometricNetwork = ({ count = 400 }) => {
     const mesh = useRef();
     const linesGeometry = useRef();
@@ -27,6 +44,11 @@ const GeometricNetwork = ({ count = 400 }) => {
         // Spread particles ALONG the curve with some noise
         const points = curve.getPoints(count);
 
+        const heroCamera = new THREE.PerspectiveCamera();
+        heroCamera.position.copy(curve.getPointAt(0));
+        heroCamera.lookAt(curve.getPointAt(0.05));
+        heroCamera.updateMatrixWorld();
+
         points.forEach((point) => {
             const spread = 25; // Slightly wider spread for density
             const x = point.x + (Math.random() - 0.5) * spread;
@@ -34,7 +56,12 @@ const GeometricNetwork = ({ count = 400 }) => {
             const z = point.z + (Math.random() - 0.5) * 15;
             // Random pulse offset
             const phase = Math.random() * Math.PI * 2;
-            temp.push({ x, y, z, phase });
+            const view = new THREE.Vector3(x, y, z).applyMatrix4(heroCamera.matrixWorldInverse);
+            temp.push({
+                x, y, z, phase,
+                overDesktopText: coversText(view, HERO_TEXT.desktop),
+                overMobileText: coversText(view, HERO_TEXT.mobile),
+            });
         });
 
         return temp;
@@ -99,12 +126,14 @@ const GeometricNetwork = ({ count = 400 }) => {
         }
 
         // 3. Update instanced mesh positions + PULSE
+        const reveal = Math.min(1, scrollProgress / REVEAL_SCROLL);
+        const textFlag = state.size.width < 768 ? 'overMobileText' : 'overDesktopText';
         particles.forEach((particle, i) => {
             dummy.position.set(particle.x, particle.y, particle.z);
 
             // Pulse: sin wave based on time + random phase
             const pulse = 1 + Math.sin(time * 2 + particle.phase) * 0.2;
-            dummy.scale.setScalar(pulse);
+            dummy.scale.setScalar(particle[textFlag] ? pulse * reveal : pulse);
 
             dummy.updateMatrix();
             mesh.current.setMatrixAt(i, dummy.matrix);
@@ -149,7 +178,7 @@ const GeometricNetwork = ({ count = 400 }) => {
 
             {/* MAIN NODES */}
             <instancedMesh ref={mesh} args={[null, null, count]}>
-                <sphereGeometry args={[0.06, 16, 16]} />
+                <sphereGeometry args={[NODE_RADIUS, 16, 16]} />
                 <meshStandardMaterial
                     ref={nodeMaterial}
                     color="#71717a"

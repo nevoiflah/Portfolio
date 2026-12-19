@@ -4,6 +4,17 @@ export const FOCUS_PROJECT_EVENT = 'portfolio:focus-project';
 
 export const projects = [
     {
+        title: "HIVE",
+        description: "Hebrew-first restaurant operations platform built end to end for a private client. Scans invoices, tracks revenue, supplier prices, and food cost across branches, and answers questions from the live data in the app or over WhatsApp.",
+        tags: ["Next.js", "React", "TypeScript", "PostgreSQL", "Claude API", "WhatsApp API", "Docker", "Fly.io"],
+        live: "https://manao-neurim.fly.dev",
+        visual: "hive",
+        category: "WEB · OPERATIONS",
+        accent: "#f2b84b",
+        color: "from-amber-300 to-amber-500",
+        metric: "AI answers · grounded in live data",
+    },
+    {
         title: "NIVORA",
         description: "Independent smart ring companion app with a native SDK bridge, responsive dual-phase Bluetooth sync, wellness trends, personal baselines, and exportable health summaries in a polished glassmorphism interface.",
         tags: ["React Native", "Expo", "Swift/Kotlin", "MongoDB Atlas", "Firebase"],
@@ -20,12 +31,11 @@ export const projects = [
         title: "Buddiz",
         description: "A P2P craft beer e-commerce platform built for a private client on a fully serverless AWS stack. Live PayPal payments, real-time order tracking, automated invoices via SES, and an admin dashboard.",
         tags: ["React", "Node.js", "AWS Lambda", "DynamoDB", "Cognito", "PayPal"],
-        github: "https://github.com/nevoiflah/BuddizProject",
         live: "https://www.buddiz.link",
         visual: "commerce",
         category: "WEB · E-COMMERCE",
-        accent: "#d6a85f",
-        color: "from-slate-300 to-slate-500",
+        accent: "#2bae66",
+        color: "from-[#4ed389] to-[#2bae66]",
         metric: "Serverless · ~$0 idle cost",
     },
     {
@@ -39,8 +49,8 @@ export const projects = [
         qrPlay: "/qr/ringa-googleplay.svg",
         visual: "radar",
         category: "MOBILE · SOCIAL",
-        accent: "#3b82f6",
-        color: "from-blue-600 to-slate-400",
+        accent: "#ff6657",
+        color: "from-[#ff8a7d] to-[#ff6657]",
         metric: "Realtime WebSocket · 200 m radar",
     },
     {
@@ -64,8 +74,8 @@ export const projects = [
         live: "https://www.ruppinacademicadvisor.net",
         visual: "advisor",
         category: "WEB · APPLIED AI",
-        accent: "#34d399",
-        color: "from-emerald-400 to-blue-600",
+        accent: "#a78bfa",
+        color: "from-violet-300 to-violet-500",
         metric: "RAG-powered AI memory",
     },
 ];

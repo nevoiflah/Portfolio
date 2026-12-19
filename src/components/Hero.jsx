@@ -85,7 +85,6 @@ const Hero = () => {
                 <p className="hero-eyebrow">Full-Stack Developer</p>
                 <h1 id="hero-title">Nevo Iflah<span className="hero-name-dot" aria-hidden="true"></span></h1>
                 <p className="hero-statement">Thoughtful design.<br /><span>Working code.</span></p>
-                <p className="hero-description">I build web and mobile apps with a focus on how they look, feel, and work.</p>
                 <nav className="hero-actions" aria-label="Explore the portfolio">
                     <a href="#projects" onClick={(event) => navigate(event, 4)} className="hero-cta hero-cta-primary">View my work <ArrowDown size={17} aria-hidden="true" /></a>
                     <a href="#contact" onClick={(event) => navigate(event, 5)} className="hero-cta hero-cta-secondary">Let’s talk <ArrowUpRight size={17} aria-hidden="true" /></a>

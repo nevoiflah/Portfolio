@@ -83,7 +83,7 @@ const About = () => {
                     {/* Projects built */}
                     <motion.div variants={itemVariants} className={`${tileClass} items-center text-center gap-1.5`}>
                         <Layers size={22} className="text-primary" aria-hidden="true" />
-                        <span className="text-3xl font-bold text-text">5+</span>
+                        <span className="text-3xl font-bold text-text">6+</span>
                         <span className="text-xs text-muted">Projects Built</span>
                     </motion.div>
 

@@ -62,10 +62,23 @@ const StoreAction = ({ project, storeKey, onFlip }) => {
 };
 
 
+/* Honeycomb for the HIVE card: one centre cell ringed by six */
+const HEX_RADIUS = 15;
+const honeycomb = [[0, 0], ...Array.from({ length: 6 }, (_, i) => {
+    const angle = (Math.PI / 3) * i;
+    const spacing = HEX_RADIUS * Math.sqrt(3);
+    return [spacing * Math.cos(angle), spacing * Math.sin(angle)];
+})].map(([cx, cy]) => Array.from({ length: 6 }, (_, i) => {
+    const angle = (Math.PI / 3) * i - Math.PI / 2;
+    const r = HEX_RADIUS - 1.5;
+    return `${(58 + cx + r * Math.cos(angle)).toFixed(1)},${(69 + cy + r * Math.sin(angle)).toFixed(1)}`;
+}).join(' '));
+
 /* -- Browser mockup ---------------------------------------------------- */
 const ProjectVisual = ({ project }) => {
     const line = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' };
     const artwork = {
+        hive: <>{honeycomb.map((points, i) => <polygon key={points} points={points} {...line} stroke={i === 0 ? project.accent : 'currentColor'} fill={i === 0 ? project.accent : 'none'} fillOpacity=".18" />)}<path d="M114 28h44v82l-7-5-7 5-8-5-8 5-7-5-7 5z" {...line} /><path d="M123 43h16M123 56h26M123 66h26M123 76h18" {...line} opacity=".55" /><path d="M123 90h26" {...line} stroke={project.accent} strokeWidth="2.5" /></>,
         wellness: <><g transform="rotate(-18 54 69)"><ellipse cx="54" cy="69" rx="27" ry="18" {...line} strokeWidth="7" /><ellipse cx="54" cy="69" rx="18" ry="10" {...line} opacity=".55" /><path d="M31 60c5-9 14-14 25-14 10 0 18 3 23 9" {...line} stroke={project.accent} strokeWidth="2.5" /><circle cx="43" cy="76" r="2" fill={project.accent} /><circle cx="54" cy="79" r="2" fill={project.accent} /><circle cx="65" cy="76" r="2" fill={project.accent} /></g><rect x="112" y="22" width="48" height="94" rx="10" {...line} /><circle cx="136" cy="53" r="13" {...line} /><path d="M123 53a13 13 0 0 1 20-11" {...line} stroke={project.accent} strokeWidth="3" /><path d="M121 78h30M121 87l7-4 7 3 8-8 8 3M121 99h18" {...line} /></>,
         commerce: <><path d="M54 40h74l-7 54H61zM70 40c0-15 9-23 21-23s21 8 21 23" {...line} /><path d="M72 61h43M68 75h20M96 75h19" {...line} opacity=".55" /><circle cx="69" cy="106" r="5" fill={project.accent} /><circle cx="116" cy="106" r="5" fill={project.accent} /><path d="M143 47v43M135 56l8-9 8 9M135 81l8 9 8-9" {...line} opacity=".65" /></>,
         radar: <><circle cx="90" cy="69" r="47" {...line} opacity=".3" /><circle cx="90" cy="69" r="31" {...line} opacity=".55" /><circle cx="90" cy="69" r="15" {...line} /><path d="M90 69l33-31" {...line} stroke={project.accent} strokeWidth="2" /><circle cx="90" cy="69" r="4" fill={project.accent} /><circle cx="114" cy="54" r="3" fill="currentColor" /><circle cx="66" cy="87" r="3" fill="currentColor" /><circle cx="124" cy="91" r="3" fill="currentColor" /></>,
@@ -74,7 +87,7 @@ const ProjectVisual = ({ project }) => {
     };
 
     return (
-        <div className="project-visual relative h-44 overflow-hidden" style={{ '--project-accent': project.accent }}>
+        <div className="project-visual relative h-44 overflow-hidden">
             <div className="project-visual-grid absolute inset-0" aria-hidden="true" />
             <div className="absolute left-5 top-4 text-[10px] font-semibold tracking-[0.2em] text-white/45">{project.category}</div>
             <div className="absolute right-5 top-4 flex items-center gap-2 text-[9px] tracking-[0.16em] text-white/30" aria-hidden="true"><span className="h-px w-7 bg-white/20" />0{projects.indexOf(project) + 1}</div>
@@ -89,7 +102,7 @@ const ProjectVisual = ({ project }) => {
 const ProjectCard = ({ project, variants, shouldReduceMotion }) => {
     const mouseX = useMotionValue(0);
     const mouseY = useMotionValue(0);
-    const background = useMotionTemplate`radial-gradient(500px circle at ${mouseX}px ${mouseY}px, rgba(59,130,246,0.10), transparent 40%)`;
+    const background = useMotionTemplate`radial-gradient(500px circle at ${mouseX}px ${mouseY}px, color-mix(in srgb, ${project.accent} 12%, transparent), transparent 40%)`;
     const [flipped, setFlipped] = useState(false);
     const stores = getStores(project);
     const [activeStore, setActiveStore] = useState(stores[0]);
@@ -108,6 +121,7 @@ const ProjectCard = ({ project, variants, shouldReduceMotion }) => {
             whileHover={shouldReduceMotion ? {} : { y: -6 }}
             onMouseMove={handleMouseMove}
             className="group relative h-full flip-3d"
+            style={{ '--project-accent': project.accent }}
         >
             <motion.div
                 className="flip-inner h-full"
@@ -118,7 +132,7 @@ const ProjectCard = ({ project, variants, shouldReduceMotion }) => {
                 {/* -- FRONT -- */}
                 <div
                     inert={flipped}
-                    className="flip-face relative flex flex-col h-full rounded-2xl overflow-hidden bg-surface/50 backdrop-blur-sm border border-white/5 group-hover:border-primary/30 group-hover:shadow-xl group-hover:shadow-primary/10 transition-colors duration-300"
+                    className="flip-face project-card relative flex flex-col h-full rounded-2xl overflow-hidden bg-surface/50 backdrop-blur-sm border border-white/5 transition-[border-color,box-shadow] duration-300"
                 >
                     {/* Motion-value glow - pointer-events-none so links beneath are always clickable */}
                     <motion.div
@@ -136,7 +150,7 @@ const ProjectCard = ({ project, variants, shouldReduceMotion }) => {
 
                     {/* Content */}
                     <div className="relative z-10 p-6 flex flex-col flex-grow">
-                        <h3 className="text-xl font-bold mb-2 text-text group-hover:text-primary transition-colors duration-300">
+                        <h3 className="text-xl font-bold mb-2 text-text group-hover:text-[var(--project-accent)] transition-colors duration-300">
                             {project.title}
                         </h3>
                         {project.metric && (
@@ -183,7 +197,7 @@ const ProjectCard = ({ project, variants, shouldReduceMotion }) => {
                 {active && (
                     <div
                         inert={!flipped}
-                        className="flip-face flip-rear flex flex-col items-center justify-center gap-3 h-full rounded-2xl overflow-hidden bg-surface border border-primary/30 p-6 text-center"
+                        className="flip-face flip-rear flex flex-col items-center justify-center gap-3 h-full rounded-2xl overflow-hidden bg-surface border border-[var(--project-accent)] p-6 text-center"
                     >
                         {stores.length > 1 && (
                             <div role="group" aria-label="Choose app store" className="flex p-1 rounded-full bg-white/5 border border-white/10">

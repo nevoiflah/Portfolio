@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { DECK_END, SECTION_COUNT } from '../hooks/useDeckProgress';
 
 const sections = [
     { label: 'Hero' },
@@ -16,8 +17,8 @@ const NavDotsDesktop = () => {
         const handleScroll = () => {
             const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
             if (totalScroll <= 0) return;
-            const progress = window.scrollY / totalScroll;
-            setActive(Math.min(5, Math.floor(progress * 6)));
+            const progress = (window.scrollY / totalScroll) * DECK_END;
+            setActive(Math.min(SECTION_COUNT - 1, Math.floor(progress * SECTION_COUNT)));
         };
 
         window.addEventListener('scroll', handleScroll, { passive: true });

@@ -4,7 +4,7 @@ import {
     SiJavascript, SiTypescript, SiPython, SiHtml5, SiSharp, SiOpenjdk,
     SiReact, SiNodedotjs, SiDotnet, SiTailwindcss, SiBootstrap, SiFlask,
     SiGit, SiDocker, SiSwift, SiKotlin, SiExpo, SiFramer,
-    SiPostgresql, SiMongodb, SiFirebase,
+    SiPostgresql, SiMongodb, SiFirebase, SiNextdotjs,
 } from 'react-icons/si';
 import { Database, Webhook, RefreshCw, Cloud, Smartphone, Radio, ArrowUpRight } from 'lucide-react';
 import { projects, FOCUS_PROJECT_EVENT } from '../data/projects';
@@ -22,6 +22,7 @@ const techIcons = {
     'Swift':                       SiSwift,
     'Kotlin':                      SiKotlin,
     'React':                       SiReact,
+    'Next.js':                     SiNextdotjs,
     'React Native':                Smartphone,
     'Node.js':                     SiNodedotjs,
     'ASP.NET Core':                SiDotnet,
@@ -45,34 +46,35 @@ const techIcons = {
    anything unmatched is simply rendered as a plain, unlinked chip */
 const skillProof = {
     'JavaScript (ES6+)':           ['Buddiz', 'Ruppin Academic Advisor'],
-    'TypeScript':                  ['RINGA', 'NIVORA', 'Buddiz', 'COUNT - Intimacy Journal'],
+    'TypeScript':                  ['HIVE', 'RINGA', 'NIVORA', 'Buddiz', 'COUNT - Intimacy Journal'],
     'C#':                          ['Ruppin Academic Advisor'],
     'Python':                      ['Ruppin Academic Advisor'],
-    'SQL':                         ['RINGA'],
-    'HTML5/CSS3':                  ['Buddiz', 'Ruppin Academic Advisor'],
+    'SQL':                         ['HIVE', 'RINGA'],
+    'HTML5/CSS3':                  ['HIVE', 'Buddiz', 'Ruppin Academic Advisor'],
     'Swift':                       ['NIVORA'],
     'Kotlin':                      ['NIVORA'],
-    'React':                       ['Buddiz', 'Ruppin Academic Advisor'],
+    'React':                       ['HIVE', 'Buddiz', 'Ruppin Academic Advisor'],
+    'Next.js':                     ['HIVE', 'COUNT - Intimacy Journal'],
     'React Native':                ['NIVORA', 'RINGA', 'COUNT - Intimacy Journal'],
-    'Node.js':                     ['RINGA', 'Buddiz'],
+    'Node.js':                     ['HIVE', 'RINGA', 'Buddiz'],
     'ASP.NET Core':                ['Ruppin Academic Advisor'],
     'Tailwind CSS':                ['RINGA', 'COUNT - Intimacy Journal'],
     'Flask':                       ['Ruppin Academic Advisor'],
     'Expo':                        ['NIVORA', 'RINGA'],
     'Framer Motion':               ['RINGA', 'COUNT - Intimacy Journal'],
     'AWS (Lambda, IoT, DynamoDB)': ['Buddiz'],
-    'PostgreSQL':                  ['RINGA'],
+    'PostgreSQL':                  ['HIVE', 'RINGA'],
     'MongoDB':                     ['NIVORA', 'Ruppin Academic Advisor'],
     'Firebase':                    ['NIVORA', 'COUNT - Intimacy Journal'],
     'WebSockets':                  ['RINGA'],
     'Git & GitHub':                ['Buddiz', 'Ruppin Academic Advisor'],
-    'Docker':                      ['RINGA'],
-    'RESTful APIs':                ['Buddiz', 'RINGA', 'Ruppin Academic Advisor'],
+    'Docker':                      ['HIVE', 'RINGA'],
+    'RESTful APIs':                ['HIVE', 'Buddiz', 'RINGA', 'Ruppin Academic Advisor'],
 };
 
 const skills = {
     "Languages":         ["JavaScript (ES6+)", "TypeScript", "C#", "Python", "SQL", "Swift", "Kotlin", "Java", "HTML5/CSS3"],
-    "Frameworks & Libs": ["React", "React Native", "Expo", "Node.js", "ASP.NET Core", "Tailwind CSS", "Framer Motion", "Bootstrap", "Flask"],
+    "Frameworks & Libs": ["React", "Next.js", "React Native", "Expo", "Node.js", "ASP.NET Core", "Tailwind CSS", "Framer Motion", "Bootstrap", "Flask"],
     "Cloud & Data":      ["AWS (Lambda, IoT, DynamoDB)", "PostgreSQL", "MongoDB", "Firebase", "WebSockets", "Git & GitHub", "Docker", "RESTful APIs", "Agile/Scrum"],
 };
 

@@ -22,7 +22,7 @@ A modern, immersive 3D portfolio website built with React and Three.js. This pro
 
 ### Mobile Optimization
 - **Hybrid Engine**: The site detects the device type and hot-swaps the layout engine.
-    - **Desktop**: Renders the 600vh "Warp Tunnel" Z-stack.
+    - **Desktop**: Renders the "Warp Tunnel" Z-stack.
     - **Mobile**: Renders a standard vertical stack for native feel and usability on small screens.
 
 ## Technical Stack
@@ -80,7 +80,7 @@ src/
 ## Development Notes
 
 - The 3D scene is rendered on a fixed background canvas with `z-index: -10`.
-- Desktop scrolling works by creating a ghost height of `600vh` and mapping scroll progress (0.0 to 1.0) to Z-axis transforms.
+- Desktop scrolling works by creating a ghost height (`DECK_HEIGHT`) and mapping scroll progress to Z-axis transforms. The page ends once the last section has fully arrived (`src/hooks/useDeckProgress.js`).
 - Mobile scrolling disables the 3D transforms and relies on standard CSS positioning for better performance and touch responsiveness.
 
 ## License
