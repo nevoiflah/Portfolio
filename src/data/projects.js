@@ -71,7 +71,7 @@ export const projects = [
         description: "Final-year academic project: a voice-driven AI advisor wrapper with RAG-based memory, hybrid C#/Python backend, and an admin analytics dashboard.",
         tags: ["React", "C# / ASP.NET Core", "Python/Flask", "MongoDB Atlas", "OpenAI Whisper & TTS"],
         github: "https://github.com/nevoiflah/FinalProjectRina",
-        live: "https://www.ruppinacademicadvisor.net",
+        live: "https://ruppin-academic-advisor.netlify.app",
         visual: "advisor",
         category: "WEB · APPLIED AI",
         accent: "#a78bfa",
